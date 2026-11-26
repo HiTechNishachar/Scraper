@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XL Scraper — Dashboard & Export Studio</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="status-idle">
+  <div class="container">
+    <header>
+      <div class="brand">XL Scraper</div>
+      <div class="stats-inline">
+        <span>Queue: <strong id="queueStat">0 / 0</strong></span>
+        <span>X: <strong id="xCountStat">0</strong></span>
+        <span>LinkedIn: <strong id="liCountStat">0</strong></span>
+        <span>Missing/Err: <strong id="errCountStat">0</strong></span>
+        <button id="resetAllBtn" class="danger" title="Clear URLs, results, and reset everything for a fresh batch">↺ Reset All</button>
+      </div>
+    </header>
+
+    <!-- Input & Engine Settings -->
+    <section class="card">
+      <div class="card-head">
+        <div class="btn-group">
+          <span class="card-title">1. Target URLs</span>
+          <div class="view-toggle">
+            <button id="chipViewBtn" class="active" type="button">Chips</button>
+            <button id="manualViewBtn" type="button">Manual Text</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <label>Tabs: <input id="concurrency" type="number" min="1" max="15" value="3"></label>
+          <label>Min Delay (s): <input id="minDelay" type="number" min="0" max="60" value="1"></label>
+          <label>Max Delay (s): <input id="maxDelay" type="number" min="0" max="60" value="2"></label>
+          <label><input id="blockMedia" type="checkbox"> Block Media</label>
+        </div>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="card-body">
+        <!-- Default Chip View (click anywhere inside to paste from clipboard) -->
+        <div id="chipBox" class="chip-box" title="Tap anywhere here to paste links from clipboard">
+          <div class="chip-placeholder">📋 Tap here to paste X & LinkedIn links from clipboard</div>
+        </div>
+
+        <!-- Manual Text View -->
+        <textarea id="urlsInput" class="url-input hidden" placeholder="Paste mixed X (x.com / twitter.com) and LinkedIn (linkedin.com) post URLs here, one per line..."></textarea>
+
+        <div class="toolbar">
+          <div class="btn-group">
+            <button id="startBtn" class="primary">▶ Start Scraping</button>
+            <button id="repollBtn" class="warn" disabled>🔄 Repoll Missing (0)</button>
+            <button id="pauseBtn" disabled>⏸ Pause</button>
+            <button id="stopBtn" class="danger" disabled>⏹ Stop</button>
+            <button id="cleanBtn">✨ Clean</button>
+            <button id="interleaveBtn">⚡ Interleave</button>
+          </div>
+          <div class="btn-group">
+            <span id="urlSummary" style="font-size:11px; color:var(--sub);">0 valid URLs</span>
+            <button id="clearResultsBtn" class="danger">🗑 Clear Results</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Export Studio -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">2. Pre-Export Studio</span>
+        <div class="btn-group">
+          <select id="dualFormat">
+            <option value="csv">Format: CSV (.csv)</option>
+            <option value="txt">Format: Space-Delimited (.txt)</option>
+          </select>
+          <button id="downloadBothBtn" class="success">⬇ Download Both (X + LI)</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="studio-grid">
+          <!-- X Panel -->
+          <div class="platform-box">
+            <div class="platform-head">
+              <span class="platform-tag x">X Output — <span id="xRowCount">0</span> rows</span>
+              <div class="btn-group">
+                <button id="copyXBtn">📋 Copy</button>
+                <button id="dlXCsvBtn">⬇ CSV</button>
+                <button id="dlXTxtBtn">⬇ TXT</button>
+              </div>
+            </div>
+            <div id="xColPicker" class="col-grid"></div>
+            <div class="print-opts">
+              <label><input id="xHeader" type="checkbox" checked> Include Header</label>
+              <label><input id="xUnderscore" type="checkbox" checked> Replace spaces with "_"</label>
+            </div>
+            <textarea id="xPrintBox" class="print-box" readonly placeholder="X space-delimited results will appear here..."></textarea>
+          </div>
+
+          <!-- LinkedIn Panel -->
+          <div class="platform-box">
+            <div class="platform-head">
+              <span class="platform-tag li">LinkedIn Output — <span id="liRowCount">0</span> rows</span>
+              <div class="btn-group">
+                <button id="copyLiBtn">📋 Copy</button>
+                <button id="dlLiCsvBtn">⬇ CSV</button>
+                <button id="dlLiTxtBtn">⬇ TXT</button>
+              </div>
+            </div>
+            <div id="liColPicker" class="col-grid"></div>
+            <div class="print-opts">
+              <label><input id="liHeader" type="checkbox" checked> Include Header</label>
+              <label><input id="liUnderscore" type="checkbox" checked> Replace spaces with "_"</label>
+            </div>
+            <textarea id="liPrintBox" class="print-box" readonly placeholder="LinkedIn space-delimited results will appear here..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Results Table -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">3. Live Results Preview</span>
+        <div class="btn-group">
+          <input id="searchInput" class="search" type="text" placeholder="Search name, handle, URL...">
+          <select id="filterPlatform">
+            <option value="all">All Platforms</option>
+            <option value="X">X Only</option>
+            <option value="LinkedIn">LinkedIn Only</option>
+            <option value="missing">Missing / Errors Only</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Name</th>
+              <th>Handle</th>
+              <th class="num">Likes</th>
+              <th class="num">Comments</th>
+              <th class="num">Reposts</th>
+              <th class="num">Views</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="8" style="text-align:center; color:var(--sub); padding:20px;">No results yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
