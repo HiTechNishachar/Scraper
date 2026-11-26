@@ -14,7 +14,7 @@ Built in pure vanilla HTML, CSS, and JavaScript (~56 KB uncompressed, no bundler
 ## Screenshots
 
 ### Desktop View
-![XL Scraper Desktop Dashboard](assets/pc.png)
+![XL Scraper Desktop Dashboard](xl-scraper-v1.5/assets/pc.png)
 
 ### Mobile View (Titanium Browser)
 <p align="left">
