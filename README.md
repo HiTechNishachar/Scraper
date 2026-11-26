@@ -18,9 +18,9 @@ Built in pure vanilla HTML, CSS, and JavaScript (~56 KB uncompressed, no bundler
 
 ### Mobile View (Titanium Browser)
 <p align="left">
-  <img src="assets/phone1.jpg" alt="XL Scraper Mobile View 1" width="250" />
-  <img src="assets/phone2.jpg" alt="XL Scraper Mobile View 2" width="250" />
-  <img src="assets/phone3.jpg" alt="XL Scraper Mobile View 3" width="250" />
+  <img src="xl-scraper-v1.5/assets/phone1.jpg" alt="XL Scraper Mobile View 1" width="250" />
+  <img src="xl-scraper-v1.5/assets/phone2.jpg" alt="XL Scraper Mobile View 2" width="250" />
+  <img src="xl-scraper-v1.5/assets/phone3.jpg" alt="XL Scraper Mobile View 3" width="250" />
 </p>
 ---
 
