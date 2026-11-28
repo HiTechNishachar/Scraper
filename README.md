@@ -1,42 +1,64 @@
-# XL Scraper
+# XL Scraper Suite
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-0284c7?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Desktop%20%26%20Mobile%20Chromium-38bdf8?style=flat-square)
-![Version](https://img.shields.io/badge/Version-1.5.0-60a5fa?style=flat-square)
+![Version](https://img.shields.io/badge/Version-3.1.0-60a5fa?style=flat-square)
+![Tools](https://img.shields.io/badge/Suite-Metrics%20Scraper%20%2B%20Repost%20Checker-818cf8?style=flat-square)
 
-**XL Scraper** is a fast, lightweight, zero-dependency Chrome/Chromium extension for batch-scraping engagement metrics from **X (Twitter)** and **LinkedIn** posts at the same time—with automatic platform splitting, independent column pickers, a live space-delimited text printer, and one-click dual file exports.
+**XL Scraper Suite** is a fast, lightweight, zero-dependency Chrome/Chromium extension that unifies two production tools inside a single, clean, mobile-and-desktop-ready dashboard:
 
-Built in pure vanilla HTML, CSS, and JavaScript (~56 KB uncompressed, no bundler or build step required), it works smoothly on both **Desktop PCs** (Chrome, Edge, Brave, Vivaldi, Opera) and **Android extension-capable Chromium browsers** (like Titanium Browser).
+1. **Metrics Scraper (X + LinkedIn):** Batch-scrape engagement metrics (`Name`, `Handle`, `Likes`, `Comments`, `Reposts`, `Views`, `URL`) from mixed **X (Twitter)** and **LinkedIn** post links simultaneously—with automatic platform splitting, independent pill-style column pickers, a live space-delimited text printer, self-healing repoll, and one-click dual file exports.
+2. **X Repost Checker:** Cross-check whether partner X accounts reposted your target posts—with tap-to-paste chip inputs (supporting handles, URLs, and Google Sheets columns), live color-coded partner status chips, early-exit timeline scanning, configurable **Thread/Author Fallback** detection (default 18 hours), **Detailed (`#pos`)** vs. **Clean (Missing Only)** reports, crash-proof persistence, and one-tap **Repoll Missing**.
 
-> **Note:** This project was **vibe-coded** from scratch by me (HTN) and **Gemini**—iterating through real-world mobile and desktop testing, DOM quirks, and workflow tweaks until it became a clean, fast tool that just works.
+Built in pure vanilla HTML, CSS, and JavaScript (~122 KB uncompressed across 9 files, zero frameworks, zero bundlers, zero build steps), it works smoothly on **Desktop PCs** (Chrome, Edge, Brave, Vivaldi, Opera) and **Android extension-capable Chromium browsers** (like Titanium Browser)—even on weak mobile data or patchy coverage thanks to per-tab **Block Media** and **Slow Network Mode**.
+
+> **Note:** This project was **vibe-coded** from scratch by me (HTN) and **Gemini**—iterating through real-world mobile and desktop testing, LinkedIn/X DOM quirks, weak-signal timeouts, a complete v2.0 UI/UX overhaul, and a unified v3.1 suite merge until it became a clean, fast, reliable tool that just works.
 
 ## Screenshots
 
 ### Desktop View
-![XL Scraper Desktop Dashboard](xl-scraper-v1.5/assets/pc.png)
+![XL Scraper Suite Desktop Dashboard](assets/pc.png)
 
 ### Mobile View (Titanium Browser)
 <p align="left">
-  <img src="xl-scraper-v1.5/assets/phone1.jpg" alt="XL Scraper Mobile View 1" width="250" />
-  <img src="xl-scraper-v1.5/assets/phone2.jpg" alt="XL Scraper Mobile View 2" width="250" />
-  <img src="xl-scraper-v1.5/assets/phone3.jpg" alt="XL Scraper Mobile View 3" width="250" />
+  <img src="assets/phone1.jpg" alt="XL Scraper Suite Mobile View 1" width="250" />
+  <img src="assets/phone2.jpg" alt="XL Scraper Suite Mobile View 2" width="250" />
+  <img src="assets/phone3.jpg" alt="XL Scraper Suite Mobile View 3" width="250" />
 </p>
+
 ---
 
 ## Table of Contents
 
+- [What's New in v3.1](#whats-new-in-v31)
 - [How It Works (Two Levels)](#how-it-works-two-levels)
   - [Level 1: For Beginners (Just Want Work Done)](#level-1-for-beginners-just-want-work-done)
   - [Level 2: For Experts & Developers (Under the Hood)](#level-2-for-experts--developers-under-the-hood)
 - [Installation](#installation)
-  - [Desktop PC (Chrome, Edge, Brave, etc.)](#desktop-pc-chrome-edge-brave-etc)
+  - [Desktop PC (Chrome, Edge, Brave, Vivaldi, Opera)](#desktop-pc-chrome-edge-brave-vivaldi-opera)
   - [Android (Titanium Browser / Extension-Supported Chromium)](#android-titanium-browser--extension-supported-chromium)
+  - [Updating from an Older Version](#updating-from-an-older-version)
 - [Features in Detail](#features-in-detail)
+  - [A. Shared Suite UI & Controls](#a-shared-suite-ui--controls)
+  - [B. Workspace 1 — Metrics Scraper (X + LinkedIn)](#b-workspace-1--metrics-scraper-x--linkedin)
+  - [C. Workspace 2 — X Repost Checker](#c-workspace-2--x-repost-checker)
 - [Mix-and-Match Workflow Scenarios](#mix-and-match-workflow-scenarios)
-- [How to Use XL Scraper Effectively (Best Practices)](#how-to-use-xl-scraper-effectively-best-practices)
+- [How to Use XL Scraper Suite Effectively (Best Practices & Tuning)](#how-to-use-xl-scraper-suite-effectively-best-practices--tuning)
 - [Privacy, Permissions & Disclaimer](#privacy-permissions--disclaimer)
 - [Project Structure](#project-structure)
+
+---
+
+## What's New in v3.1
+
+- **Unified 2-in-1 Suite:** Switch instantly between **Metrics Scraper** and **Repost Checker** from the glassmorphic sticky top bar without losing your inputs, settings, or results in either workspace.
+- **3-Step Tabbed UI Overhaul:** Replaces long vertically stacked cards with clean segmented workspace tabs (`1. Queue` · `2. Export` · `3. Results` for Metrics Scraper; `1. Setup` · `2. Report` · `3. Activity Log` for Repost Checker), crisp inline SVG icons, pill-style column toggles, iOS-style switches, and zero jarring browser `alert()`/`confirm()` dialogs.
+- **Per-Tab Block Media on Both Tools:** Repost Checker now hooks directly into `background.js`'s scoped `declarativeNetRequest` session rules (enabled **ON** by default for Repost Checker) to block `image`, `media`, and `font` requests during 60-tweet timeline scrolls—cutting RAM and mobile data usage by 70–90% without affecting your normal browsing tabs.
+- **Slow Network Mode (Both Tools):** Dedicated toggle in both settings drawers for weak mobile signal or slow Wi-Fi—automatically extending tab-load timeouts, DOM hydration waits, and scroll patience so slow pages finish cleanly instead of timing out prematurely.
+- **Adaptive Scroll Pacing (Repost Checker):** Replaced the hardcoded `1500ms` startup sleep and blind `1100ms` scroll waits with a `200ms` adaptive DOM loop that advances the instant new tweets mount—fast on good Wi-Fi, patient on slow data.
+- **Crash-Proof Repost Persistence:** Saves target posts, partner profiles, per-profile results, and chip statuses to `chrome.storage.local` after every single profile, automatically restoring your entire session if Android suspends or closes the dashboard tab.
+- **Lean IPC (Metrics Scraper):** `background.js` broadcasts only the single newly scraped row (`{ lastResult, rowIdx }`) on each progress tick instead of re-serializing the entire `results` array repeatedly.
 
 ---
 
@@ -44,57 +66,73 @@ Built in pure vanilla HTML, CSS, and JavaScript (~56 KB uncompressed, no bundler
 
 ### Level 1: For Beginners (Just Want Work Done)
 
-Think of XL Scraper as a fast assistant sitting inside your browser:
+Think of **XL Scraper Suite** as two fast assistants sitting inside one browser tab. You don't need API keys, paid subscriptions, or external servers—everything runs locally using your already-logged-in browser session.
 
-1. **You hand it a mixed pile of links** (X and LinkedIn posts all together).
-2. **It quietly opens a few background tabs at a time** using your already-logged-in browser session, reads the public numbers on each post (Author Name, Handle, Likes, Comments, Reposts, Views), and immediately closes the tab.
-3. **It sorts everything automatically into two buckets:** one for **X** and one for **LinkedIn**.
-4. **Before you download or copy anything**, you tick the exact columns you want for each platform, preview the clean text right on screen, and either **copy it to your clipboard** or **download two separate files** (one for X, one for LinkedIn) in a single click.
+#### How Metrics Scraper Works
+1. **Hand it your links (`1. Queue`):** Tap inside the dashed chip box to automatically paste all X and LinkedIn post links from your clipboard. It cleans tracking junk and removes duplicates automatically.
+2. **Let it scrape:** Click **Start Scraping**. It quietly opens a few background tabs at a time, reads the public metrics (`Name`, `Handle`, `Likes`, `Comments`, `Reposts`, `Views`), and immediately closes each tab.
+3. **Pick columns & export (`2. Export`):** Everything is automatically split into **X (Twitter)** and **LinkedIn**. Tap the column pills you want for each platform, click **Copy** for clean space-delimited text, or click **Download Both** to save two dated CSV or TXT files in one click.
+4. **Search or verify (`3. Results`):** Filter by platform or missing/error rows, search any name/handle/URL, or click **Open ↗** to inspect a post directly.
 
-You don't need API keys, paid subscriptions, or external servers. Everything happens locally inside your browser.
+#### How X Repost Checker Works
+1. **Paste posts & partners (`1. Setup`):** Tap the left chip box to paste your target X post links, and tap the right chip box to paste your partner list (handles, `@handles`, full profile URLs, or even copied columns from Google Sheets).
+2. **Let it verify:** Click **Start Repost Check**. It visits each partner's `/reposts` tab, scrolls through their recent reposts (stopping early the moment all target posts are found), and colors each partner chip:
+   - **Blue:** Currently scanning
+   - **Green:** All target posts reposted
+   - **Amber:** Covered via **Thread/Author Fallback** (partner reposted another tweet from the same author within the last 18 hours)
+   - **Red (Solid):** Missing one or more reposts
+   - **Red (Dashed):** Timed out / rate-limited (ready for one-tap **Repoll Missing**)
+3. **Copy or download your report (`2. Report`):** Switch between **Detailed (`#pos`)** for internal auditing or **Clean (Missing Only)** to send straight to partners, then click **Copy** or **Download TXT**.
 
 ---
 
 ### Level 2: For Experts & Developers (Under the Hood)
 
-XL Scraper is a **Manifest V3** extension engineered with zero third-party libraries and zero build tooling, prioritizing resilience across both desktop and throttled mobile Chromium environments.
+XL Scraper Suite is a **Manifest V3** extension engineered with zero external dependencies and zero build tooling, prioritizing resilience across both desktop Chromium and throttled mobile Chromium environments.
 
 ```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│  dashboard.html / dashboard.js  (Full-Tab UI + Pre-Export Studio)       │
-│  • URL normalization, deduplication & platform interleaving             │
-│  • Persists queue, settings, results & column state in storage.local    │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                │ chrome.runtime.sendMessage (start/repoll/pause/stop/resetAll)
-                                ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│  background.js  (MV3 Service Worker — Concurrent Worker Pool)           │
-│  • Spawns N async workers (default: 3, repoll: max 2) pulling from queue│
-│  • Opens inactive tabs (active: false), optionally attaches per-tab     │
-│    declarativeNetRequest session rules to block image/media/font        │
-│  • Polls tab every 300ms (interruptible) up to 15s (20s on repoll)      │
-│  • Guarantees tab removal + DNR rule cleanup in try/finally             │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                │ chrome.tabs.sendMessage ({ type: 'EXTRACT_METRICS' })
-                                ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│  content.js  (Injected on x.com, twitter.com, t.co, linkedin.com, lnkd) │
-│  • Synchronous instant response ({ pending: true } if DOM not ready)    │
-│    — avoids long-lived MessagePort disconnects during SPA redirects     │
-│  • X Extractor: waits for [data-testid="User-Name"] + [role="group"],   │
-│    parses aria-label (singular/plural regex) + data-testid fallbacks    │
-│  • LinkedIn Extractor: JSON-LD author.name → scans ALL <a> tags         │
-│    matching /in/<handle> or /company/<handle> → actor selectors →       │
-│    meta tags, with noise filtering for generic titles ("Post", "Feed")  │
-└─────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  dashboard.html / dashboard.css / dashboard.js  (Unified 2-Mode SPA)         │
+│  • Mode A (Metrics Scraper): URL normalization, deduplication, interleaving, │
+│    pill column pickers, RFC-safe CSV & aligned space-delimited exporters     │
+│  • Mode B (Repost Checker): Post/profile parsers, live chip status engine,   │
+│    Detailed & Clean report builders, crash-proof storage.local sync          │
+└──────────────────┬───────────────────────────────────────┬───────────────────┘
+                   │ Metrics: runtime.sendMessage          │ Repost Checker:
+                   │ (start/repoll/pause/stop/resetAll)    │ • runtime.sendMessage(blockTabMedia/unblockTabMedia)
+                   ▼                                       │ • chrome.tabs.create + scripting.executeScript
+┌──────────────────────────────────────────────────┐       ▼
+│  background.js  (MV3 Service Worker)             │   ┌─────────────────────────────────────────────────┐
+│  • Concurrent Worker Pool (N=1..15, repoll ≤ 2)  │   │  In-Tab Repost Scanner (x.com/<handle>/reposts) │
+│  • Opens inactive tabs (active: false)           │   │  • Waits for article[data-testid="tweet"]       │
+│  • Scoped DNR rules per tabId (image/media/font) │   │    (25s normal / 40s Slow Network Mode)         │
+│  • Interruptible 300ms polls (20s / 35s slowNet) │   │  • Adaptive 200ms scroll loop (2.2s / 4.2s cap) │
+│  • Lean IPC: sends { lastResult, rowIdx } only   │   │  • Early-exit once all target IDs are matched   │
+│  • Guaranteed tab + DNR cleanup in try/finally   │   │  • Configurable (18h) same-author thread match  │
+└──────────────────┬───────────────────────────────┘   └─────────────────────────────────────────────────┘
+                   │ chrome.tabs.sendMessage ({ type: 'EXTRACT_METRICS' })
+                   ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  content.js  (Injected on x.com, twitter.com, t.co, linkedin.com, lnkd.in)   │
+│  • Instant synchronous response ({ pending: true, reason } if DOM not ready) │
+│    — prevents MessagePort disconnects across SPA redirects & mobile tabs     │
+│  • X Extractor: [data-testid="User-Name"] + [role="group"] aria-label regex  │
+│    with individual data-testid fallbacks (like/unlike/reply/retweet)         │
+│  • LinkedIn Extractor: JSON-LD author.name → scans ALL <a> tags matching     │
+│    /in/<handle> or /company/<handle> → actor DOM selectors → meta tags,      │
+│    filtering noise ("Post", "Feed", "LinkedIn", timestamps, counts, degrees) │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 #### Key Engineering Decisions
-* **Worker Pool vs. Fixed Batches:** Instead of `Promise.all` on fixed chunks (where one slow/timing-out tab stalls the entire batch), `background.js` runs `N` independent async workers pulling from a shared index counter. As soon as one tab finishes and closes, that worker sleeps a randomized jitter (`minDelay`–`maxDelay`) and grabs the next URL.
-* **Stateless Polling vs. Long-Lived `MutationObserver`:** Holding a `sendResponse` channel open while waiting for a `MutationObserver` frequently drops the message port on redirect chains (`twitter.com` → `x.com`, `t.co`, `lnkd.in`) and on Android Chromium browsers. Returning `{ pending: true, reason }` immediately on 300ms polls eliminates dropped ports and makes timeouts self-diagnosing.
-* **Scoped Media Blocking:** When **Block Media** is enabled, `background.js` registers a temporary `declarativeNetRequest.updateSessionRules` rule scoped strictly to `tabIds: [tabId]` for `['image', 'media', 'font']`, and tears it down in the `finally` block—so your normal browsing tabs are never affected.
-* **Mobile-Safe Full-Tab Launch:** `manifest.json` omits `default_popup` and instead listens to `chrome.action.onClicked` to open or focus `dashboard.html` in a full tab. This avoids Android browser popup overlays that auto-dismiss on touch.
-* **RFC-Safe CSV & Aligned Space-Delimited Output:** CSV cells containing commas (such as `1,520` likes), quotes, or newlines are automatically quoted and escaped. Space-delimited exports optionally replace internal whitespace with `_` so downstream `awk`, `cut`, Python `.split()`, or spreadsheet text-to-columns parsers never break on multi-word author names.
+- **Worker Pool vs. Fixed Batches (Metrics Scraper):** Instead of `Promise.all` on fixed chunks (where one slow or timing-out tab stalls the entire batch), `background.js` runs `N` independent async workers pulling from a shared index counter. As soon as one tab finishes and closes, that worker sleeps a randomized jitter (`minDelay`–`maxDelay`) and grabs the next URL.
+- **Stateless Polling vs. Long-Lived `MutationObserver`:** Holding a `sendResponse` channel open while waiting for a `MutationObserver` frequently drops the message port across redirect chains (`twitter.com` → `x.com`, `t.co`, `lnkd.in`) and on Android Chromium. Returning `{ pending: true, reason }` immediately on `300ms` interruptible polls eliminates dropped ports and produces self-diagnosing timeout reasons.
+- **Scoped Per-Tab Media Blocking (`declarativeNetRequest`):** Both tools call `addMediaBlockRule(tabId)` in `background.js`, registering a temporary session rule scoped strictly to `tabIds: [tabId]` for `['image', 'media', 'font']`. **`stylesheet` is intentionally NOT blocked** so X's virtualized infinite scroll height calculations never break. Every rule is torn down inside `try/finally` so normal browsing tabs are never affected.
+- **Adaptive Scroll Pacing (Repost Checker):** Instead of blindly sleeping `1100ms` after every `window.scrollBy(0, 900)`, the scanner polls every `200ms` for newly mounted `article[data-testid="tweet"]` nodes and advances immediately when new tweets appear—while patiently waiting up to `2200ms` (`4200ms` in **Slow Network Mode**) before counting a stagnant tick (`4` ticks normal, `5` ticks slow network).
+- **Multi-Layer LinkedIn Author Extraction:** Because LinkedIn's first profile `<a>` link in a post is often the avatar image (which has no innerText), `content.js` extracts the `/in/<handle>` or `/company/<handle>` slug first, checks `application/ld+json` `author.name`, then scans **every** `<a>` tag pointing to `/${handle}` across `span[aria-hidden="true"]`, `innerText`, `aria-label`, and `img[alt]`, stripping connection degrees (`1st`, `2nd`, `3rd+`), follower counts, timestamps (`2d`, `5h`), and `"Profile photo of ..."` prefixes.
+- **Lean IPC & Crash-Proof Persistence:** Metrics Scraper broadcasts only `{ lastResult, rowIdx }` per completion to avoid serializing large arrays over `runtime.sendMessage`. Repost Checker persists `rcLastPosts`, `rcLastProfiles`, `rcLastResults`, and `rcStatuses` to `chrome.storage.local` after every profile so mobile tab suspension never loses progress.
+- **Mobile-Safe Full-Tab Architecture:** `manifest.json` omits `default_popup` and listens to `chrome.action.onClicked` to open or focus `dashboard.html` in a full browser tab, avoiding Android popup overlays that auto-dismiss on touch.
+- **RFC-Safe CSV & Aligned Space-Delimited Output:** CSV cells containing commas (e.g., `1,520` likes), quotes, or newlines are automatically quoted and escaped. Space-delimited exports optionally convert internal whitespace to `_` so `awk`, `cut`, Python `.split()`, and spreadsheet text-to-columns parsers never misalign on multi-word names.
 
 ---
 
@@ -102,120 +140,190 @@ XL Scraper is a **Manifest V3** extension engineered with zero third-party libra
 
 ### Desktop PC (Chrome, Edge, Brave, Vivaldi, Opera)
 
-1. **Download the repository:** Click **Code → Download ZIP** (or `git clone` the repo) and extract it to a permanent folder on your computer.
+1. **Download the extension:** Click **Code → Download ZIP** (or download the latest ZIP from **Releases**) and extract it to a permanent folder on your computer.
 2. **Open Extensions:** Go to `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
 3. **Enable Developer Mode:** Toggle **Developer mode** ON in the top-right corner.
-4. **Load the Extension:** Click **Load unpacked** and select the folder containing `manifest.json`.
-5. **Pin & Launch:** Pin **XL Scraper** to your toolbar and click its icon to open the full Dashboard tab.
+4. **Load Unpacked:** Click **Load unpacked** and select the extracted folder containing `manifest.json`.
+5. **Pin & Launch:** Pin **XL Scraper Suite** to your toolbar and click its icon to open the full-tab Dashboard.
 
 ### Android (Titanium Browser / Extension-Supported Chromium)
 
-1. Download and extract the extension ZIP into a folder on your device storage (e.g., `Download/xl-scraper`).
-2. Open `chrome://extensions` in **Titanium Browser** (or another Chromium browser with MV3 unpacked extension support).
+1. Download and extract the extension ZIP into a permanent folder on your device storage (e.g., `Download/xl-scraper-v3.1`).
+2. Open `chrome://extensions` in **Titanium Browser** (or any Chromium browser supporting unpacked MV3 extensions).
 3. Enable **Developer mode** and tap **Load unpacked**.
 4. Select the extracted folder containing `manifest.json` and the `icons/` directory.
-5. Tap **XL Scraper** from your browser's extensions menu—it opens directly in a full browser tab.
+5. Tap **XL Scraper Suite** from your browser's extensions menu—it opens directly in a full browser tab.
+
+### Updating from an Older Version
+
+1. Download and extract the new version into a folder (or overwrite the files in your existing extension folder).
+2. Open `chrome://extensions`.
+   - If you overwrote the same folder: click the **Reload (↻)** icon on the extension card.
+   - If you extracted to a new folder: remove the old unpacked extension(s) (including any standalone X Repost Checker), then click **Load unpacked** and select the new folder.
 
 ---
 
 ## Features in Detail
 
-### 1. Visual Status Border (Zero-Clutter Feedback)
-Instead of noisy popups or tiny status badges, the entire Dashboard outer border, header frame, and progress bar change color to show the live state at a glance:
-* **Black:** Idle / Ready / Cleared
-* **Yellow:** Actively Scraping or Paused
-* **Green:** Finished cleanly with zero errors
-* **Red:** Finished with one or more errors (time to hit **Repoll Missing**)
+### A. Shared Suite UI & Controls
 
-### 2. Target URL Input: Chips vs. Manual Text
-* **Chips View (Default):** Every valid link is displayed as a neat pill tagged with `X` or `LI` and an individual `×` remove button. **Tapping anywhere inside the empty or populated chip box automatically reads your clipboard, cleans the links, deduplicates them, and appends them as chips.**
-* **Manual Text View:** One-tap toggle to switch to a standard textarea for bulk editing, pasting from non-clipboard sources, or reviewing raw URLs.
-* **✨ Clean:** Strips tracking parameters (`utm_*`, `ref_src`, `s`, `t`), converts `twitter.com` / `mobile.x.com` → `x.com` and `m.linkedin.com` → `www.linkedin.com`, removes invalid lines, and deduplicates.
-* **⚡ Interleave:** Reorders a mixed queue to alternate platforms (`X → LI → X → LI`) so you don't hit one platform's rate limiter with consecutive requests.
+- **Glassmorphic Sticky Top Bar & Mode Switcher:** Pin-clean top bar with a two-button switcher (**`Metrics Scraper`** | **`Repost Checker`**). Your active mode is remembered across sessions, and switching modes never clears the other tool's data.
+- **Dynamic 3px Status Frame (Zero-Clutter Feedback):** The outer viewport border and top-bar accent line automatically reflect the live state of the active tool:
+  - **Black:** Idle / Ready / Cleared
+  - **Yellow:** Actively Running or Paused
+  - **Green:** Finished cleanly with zero missing or failed items
+  - **Red:** Finished with one or more missing/error items (time to click **Repoll Missing**)
+- **Context-Aware Settings Drawer:** Tapping the compact summary pill in the top-right (`3 tabs · 1–2s` in Scraper, or `3s · 60 tweets` in Repost Checker) slides open that specific tool's settings drawer without cluttering the workspace.
+- **Two-Tap Safe Reset (`Reset` → `Tap again?`):** Replaces jarring browser confirmation popups. First tap arms the button in red for 3 seconds; second tap clears **only the active tool's** inputs and results while keeping your saved column pills and engine settings intact.
+- **Floating Toast Notifications:** Subtle bottom pill alerts confirm clipboard pastes, link cleaning counts, copies, downloads, and scan completions without blocking your screen.
 
-### 3. Engine Controls & Self-Healing Repoll
-* **Tabs (`1`–`15`, default `3`):** Concurrent background tabs in the worker pool.
-* **Min / Max Delay (default `1`–`2`s):** Random jitter between requests per worker.
-* **Block Media:** Optional per-tab blocker for images, video, and fonts (OFF by default for maximum SPA compatibility; toggle ON on desktop for extra speed).
-* **🔄 Repoll Missing (N):** Automatically counts every row that timed out, returned `Unknown` for Name/Handle, or returned all zeros on X. Clicking it retries **only those missing rows** at a gentler concurrency (max `2` tabs) and longer timeout (`20s`), updating them in place without touching your good results.
-* **↺ Reset All (Header):** Stops any active job and wipes URLs, results, search filters, and local storage so you can start a fresh batch in one tap.
+---
 
-### 4. Pre-Export Studio (Dual Output + Space-Delimited Printer)
-Results are automatically separated into an **X Output** panel and a **LinkedIn Output** panel in real time:
-* **Independent Column Pickers:** Toggle any combination of `Platform`, `Name`, `Handle`, `Likes`, `Comments`, `Reposts`, `Views`, and `URL` separately for X and LinkedIn. Your column preferences are saved automatically.
-* **Space-Delimited Text Print Box:** Live monospace preview for each platform using a single space (` `) as the delimiter.
-  * **Include Header:** Toggle the top column-name row on/off.
-  * **Replace spaces with `_`:** Converts multi-word names (e.g., `John Doe` → `John_Doe`) so every row has an exact, predictable column count.
-  * **📋 Copy:** One-click copy to clipboard for either platform.
-* **Dual File Export:** Choose `CSV (.csv)` or `Space-Delimited (.txt)` and click **⬇ Download Both (X + LI)** to generate two dated files automatically:
-  * `xl_scraper_X_YYYY-MM-DD.csv` (or `.txt`)
-  * `xl_scraper_LinkedIn_YYYY-MM-DD.csv` (or `.txt`)
-  *(You can also download X or LinkedIn individually.)*
+### B. Workspace 1 — Metrics Scraper (X + LinkedIn)
 
-### 5. Live Results Preview
-A searchable, filterable table at the bottom of the Dashboard:
-* **Search:** Instant filter across Name, Handle, URL, and Error messages.
-* **Filter Dropdown:** View **All Platforms**, **X Only**, **LinkedIn Only**, or **Missing / Errors Only** (highlighted in yellow/red), with direct **Open →** links to inspect any post manually.
+#### 1. Engine Settings Drawer
+- **Concurrent Tabs (`1`–`15`, default `3`):** Parallel background tabs in the worker pool.
+- **Min / Max Delay (default `1`–`2`s):** Randomized jitter per worker between consecutive tabs.
+- **Block Media (default `OFF`):** Scoped per-tab blocker for `image`, `media`, and `font` resources. Safe for LinkedIn `img[alt]` extraction because the DOM element remains intact.
+- **Slow Network Mode (default `OFF`):** Raises per-tab timeout from `20s` to `35s` (and Repoll timeout from `25s` to `40s`) so slow connections finish loading instead of timing out early.
+
+#### 2. Persistent Live Progress & Automatic Repoll Banners
+- **Live Banner:** Appears across all 3 tabs whenever scraping is running or paused, with a pulsing indicator, live `completed / total` counter, smooth progress bar, and **Pause / Resume** + **Stop** controls.
+- **Repoll Missing Banner:** Automatically appears whenever scraping finishes with missing or failed rows (timeouts, `Unknown` Name/Handle, or all-zero X metrics). Clicking **Repoll Missing (N)** retries **only those rows** at a gentler concurrency (max `2` tabs) and extended timeout (`25s`, or `40s` in Slow Network Mode), updating them in place without touching good rows.
+
+#### 3. Tab 1 — `1. Queue`
+- **Chips View (Default):** Every valid link renders as a clean pill tagged `X` or `LI` with an individual `×` remove button. **Tapping anywhere inside the chip box reads your clipboard, cleans and deduplicates URLs, and appends them automatically.**
+- **Manual View:** One-tap segmented switch to a monospace textarea for bulk editing or pasting when clipboard permissions are restricted.
+- **Clean:** Strips tracking parameters (`utm_*`, `ref_src`, `s`, `t`), normalizes `twitter.com` / `mobile.x.com` → `x.com` and `m.linkedin.com` → `www.linkedin.com`, drops invalid lines, and removes duplicates.
+- **Interleave:** Reorders a mixed queue to alternate platforms (`X → LI → X → LI`) to reduce platform rate-limiting.
+- **Live Stats Strip:** Compact 4-card overview showing `Queue`, `X Scraped`, `LinkedIn`, and `Missing / Err`.
+
+#### 4. Tab 2 — `2. Export` (Dual Export Studio)
+Results split automatically into side-by-side **X (Twitter)** and **LinkedIn** cards (stacked cleanly on mobile):
+- **Clickable Column Pills:** Independently toggle `Platform`, `Name`, `Handle`, `Likes`, `Comments`, `Reposts`, `Views`, and `URL` for X and LinkedIn. Preferences persist automatically.
+- **Space-Delimited Print Box:** Live monospace preview delimited by a single space (` `), with iOS-style switches for:
+  - **Header:** Toggle the column-name header row on/off.
+  - **Spaces → `"_"`:** Converts spaces inside values (e.g., `John Doe` → `John_Doe`) so every row has an exact, parser-safe column count.
+- **One-Click Copy & Dual File Download:** Copy either platform's text, download individual `CSV` or `TXT` files, or pick a format (`CSV (.csv)` or `Space-Delimited (.txt)`) and click **Download Both** to save two dated files at once:
+  - `xl_scraper_X_YYYY-MM-DD.csv` (or `.txt`)
+  - `xl_scraper_LinkedIn_YYYY-MM-DD.csv` (or `.txt`)
+
+#### 5. Tab 3 — `3. Results`
+- **Instant Search:** Filters across `Name`, `Handle`, `URL`, and error reasons as you type.
+- **Platform & Status Filter:** Switch between **All Platforms**, **X Only**, **LinkedIn Only**, or **Missing / Errors Only** (highlighted in yellow/red), with direct **Open ↗** links on every row.
+
+---
+
+### C. Workspace 2 — X Repost Checker
+
+#### 1. Engine Settings Drawer
+- **Delay Between Profiles (`1`–`30`s, default `3`s):** Base pause between partner profiles (plus `0`–`1.5s` random jitter) to stay under X rate limits.
+- **Max Tweets / Profile (`15`–`200`, default `60`):** Maximum reposts scanned per partner before moving on (early-exits sooner if all target post IDs are found).
+- **Thread Fallback Window (`1`–`72` hrs, default `18`h):** If a partner reposted a different tweet in the same author's thread (e.g., tweet #1 instead of tweet #2), it is flagged as a **Thread/Author Fallback** if posted within this time window.
+- **Block Media (default `ON`):** Blocks `image`, `media`, and `font` per scanned profile tab via `declarativeNetRequest`, cutting RAM and data usage by 70–90% during timeline scrolling.
+- **Slow Network Mode (default `OFF`):** Extends tab-load wait (`15s` → `25s`), initial tweet-mount wait (`25s` → `40s`), per-scroll patience (`2.2s` → `4.2s`), and stagnant-scroll tolerance (`4` → `5` ticks).
+
+#### 2. Tab 1 — `1. Setup`
+- **Dual Tap-to-Paste Chip Boxes (`Chips` vs. `Manual`):**
+  - **Target Post Links:** Tap to paste X/Twitter status URLs (`https://x.com/user/status/...`). Automatically deduplicated by post ID.
+  - **Partner Profiles:** Tap to paste plain handles (`cctv_videos`), `@handles`, full profile URLs (`https://x.com/Oops_67`), or **directly copied Google Sheets columns** (tab/comma/space-separated rows—automatically extracts the handle and skips header words like `account`, `url`, `profile`, `handle`).
+- **Live Color-Coded Partner Chips:** Watch progress directly on each partner chip:
+  - **Blue Glow:** Scanning now
+  - **Green:** All target posts reposted
+  - **Amber:** All covered via Thread/Author Fallback
+  - **Red (Solid):** Missing one or more target posts
+  - **Red (Dashed):** Timed out or rate-limited
+- **4-Card Live Stats Strip:** Tracks `Profiles`, `All Reposted`, `Fallback`, and `Missing / Err`, plus a quick **Copy Report** button right beside **Start Repost Check**.
+
+#### 3. Tab 2 — `2. Report`
+Toggle seamlessly between two report formats at any time:
+- **Detailed (`#pos`):** Shows total tweets scanned per partner, exact feed position (`#3`, `#14`, etc.) for every matched post, fallback tweet URL + age in hours, missing URLs, and debug info for timed-out profiles.
+- **Clean (Missing Only):** Partner-ready summary listing clean checkmarks for completed partners, only the missing post URLs for incomplete partners, concise thread-fallback notes, and a bottom list of any timed-out profiles to repoll.
+- **One-Click Copy & Download TXT:** Copy to clipboard or export as `x_repost_report_YYYY-MM-DD.txt`.
+
+#### 4. Tab 3 — `3. Activity Log`
+- Timestamped live console logging every profile visited, tweet count scanned, exact/fallback/missing breakdown, rate-limit or timeout warnings, and repoll runs—with a **Clear Log** button.
+
+#### 5. Crash-Proof Restore & Repoll Missing
+- Every completed profile is written immediately to `chrome.storage.local`. If Titanium Browser suspends the tab mid-batch or you close the browser, reopening **XL Suite** restores your chips, statuses, and report.
+- If any profiles timed out or missed posts, the yellow **Repoll Missing (N)** banner appears automatically—re-scanning only those partners while preserving already-verified results.
 
 ---
 
 ## Mix-and-Match Workflow Scenarios
 
 ### Scenario A: Daily Campaign Reporting (Excel / Google Sheets)
-* **Goal:** Dump 40 mixed X and LinkedIn post links and get two clean spreadsheets.
-* **Mix:** `Chips View (Tap to Paste)` → `⚡ Interleave` → `▶ Start Scraping` → `🔄 Repoll Missing` (if needed) → Select `Format: CSV (.csv)` → `⬇ Download Both (X + LI)`.
-* **Result:** Two properly escaped CSV files ready to import directly into Excel or Google Sheets without comma-splitting issues.
+- **Goal:** Scrape 40 mixed X and LinkedIn post links and get two clean spreadsheets.
+- **Mix:** `Metrics Scraper` → `1. Queue` (Tap Chip Box to paste) → **Interleave** → **Start Scraping** → **Repoll Missing** (if yellow banner appears) → `2. Export` → Select `CSV (.csv)` → **Download Both**.
+- **Result:** Two RFC-escaped CSV files (`xl_scraper_X_...csv` and `xl_scraper_LinkedIn_...csv`) ready to drop straight into Excel or Google Sheets.
 
-### Scenario B: Quick Data Drop for Scripts, CLI, or Chat
-* **Goal:** Grab just `Handle` and `Likes` for LinkedIn posts and paste them straight into a script, terminal, or message.
-* **Mix:** Uncheck everything except `Handle` and `Likes` in the **LinkedIn Output** panel → Uncheck `Include Header` (optional) → Keep `Replace spaces with "_"` checked → Click **📋 Copy**.
-* **Result:** Clean, space-separated pairs like `itsmarcosruiz 989` ready to paste anywhere.
+### Scenario B: Partner Repost Audit Straight from Google Sheets
+- **Goal:** Verify 25 partner accounts against 4 campaign tweets and DM anyone who missed a post.
+- **Mix:** Switch top bar to `Repost Checker` → Copy post links and tap **Target Post Links** chip box → Copy the Account/URL column from Google Sheets and tap **Partner Profiles** chip box → **Start Repost Check** → If any chips show dashed red, click **Repoll Missing** → Go to `2. Report` → Toggle **Clean (Missing Only)** → Click **Copy**.
+- **Result:** Clean, partner-ready summary with exact missing links and automatic detection if a partner reposted tweet #1 of a thread instead of tweet #2.
 
-### Scenario C: Large Mixed Batch on Mobile or Slow Wi-Fi
-* **Goal:** Scrape 50+ links on Android without timeouts or rate limits.
-* **Mix:** Set **Tabs** to `2`, **Min/Max Delay** to `2`–`4`s, leave **Block Media** unchecked → Click `✨ Clean` + `⚡ Interleave` → `▶ Start Scraping` → If the border turns **Red** or shows missing items, switch the table filter to `Missing / Errors Only` and tap `🔄 Repoll Missing`.
-* **Result:** High completion rate without overwhelming mobile RAM or triggering platform throttling.
+### Scenario C: Weak Mobile Data / Traveling on Patchy 4G (Android)
+- **Goal:** Run either Metrics Scraper or Repost Checker on Titanium Browser with slow or unstable mobile coverage without losing progress or burning data.
+- **Mix:**
+  - *In Metrics Scraper:* Open Settings → Set **Tabs** to `2`, **Delay** to `2–4s`, toggle **Block Media ON** and **Slow Network Mode ON** → **Interleave** → **Start Scraping**.
+  - *In Repost Checker:* Open Settings → Keep **Block Media ON**, toggle **Slow Network Mode ON**, set **Delay** to `4s` → **Start Repost Check**.
+- **Result:** 70–90% less mobile data used, patient `35s–40s` timeouts and `4.2s` adaptive scroll waits prevent premature failures, and crash-proof local storage protects your results if Android suspends the tab.
 
-### Scenario D: Fresh Multi-Batch Workflow
-* **Goal:** Process Client A's links, export, then immediately process Client B's links with the same column setup.
-* **Mix:** Export Client A's files → Tap **↺ Reset All** in the header (clears URLs and results while **keeping your saved column checkboxes and speed settings**) → Tap the Chip Box to paste Client B's links → `▶ Start Scraping`.
+### Scenario D: Quick Data Drop for Scripts, CLI, or Chat
+- **Goal:** Grab only `Handle` and `Likes` for LinkedIn posts and paste them into a terminal, Python script, or chat.
+- **Mix:** `Metrics Scraper` → `2. Export` → In the **LinkedIn** card, tap column pills so only `Handle` and `Likes` are active → Toggle **Header** OFF (optional) → Keep **Spaces → `"_"`** ON → Click **Copy**.
+- **Result:** Clean, aligned pairs like `itsmarcosruiz 989` ready to paste anywhere.
+
+### Scenario E: End-to-End Campaign Workflow (Verify Reposts → Scrape Metrics)
+- **Goal:** Confirm partners reposted your campaign posts, then pull final engagement metrics for the report—all inside one tab.
+- **Mix:** Start in **Repost Checker** to verify partner reposts and export `x_repost_report_YYYY-MM-DD.txt` → Switch top bar to **Metrics Scraper** (your Repost Checker report stays saved) → Paste your X + LinkedIn links → Scrape and click **Download Both**.
+
+### Scenario F: Multi-Client Fresh Batches
+- **Goal:** Process Client A, export, then immediately process Client B with the exact same column pills and speed settings.
+- **Mix:** Export Client A's files → Double-tap **Reset** (`Reset` → `Tap again?`) in the top bar (wipes only the active tool's queue/results while **preserving your saved column pills and engine settings**) → Tap the Chip Box to paste Client B's links → Start.
 
 ---
 
-## How to Use XL Scraper Effectively (Best Practices)
+## How to Use XL Scraper Suite Effectively (Best Practices & Tuning)
 
-1. **Stay Logged In:** Always make sure you are signed into both **X** and **LinkedIn** in the same browser profile before starting a batch. Logged-out sessions frequently hit login walls and time out.
-2. **Always Interleave Mixed Lists:** Clicking **⚡ Interleave** before starting spreads out requests between X and LinkedIn, cutting down on platform rate-limiting.
-3. **Tune Concurrency to Your Device:**
-   * **Desktop PC:** `3`–`5` tabs with `1`–`2`s delay works great. You can also test **Block Media** ON for faster loads.
-   * **Mobile / Android:** Keep **Tabs** at `2`–`3` and **Block Media** OFF so background tabs hydrate reliably.
-4. **Use Repoll Instead of Restarting:** If 2 out of 30 posts fail due to a network blip, don't re-run the whole list—just tap **🔄 Repoll Missing (2)**.
-5. **Mind Platform Rate Limits:** Avoid running hundreds of links back-to-back with `0`s delay and `15` tabs; both X and LinkedIn monitor rapid automated page loads on authenticated accounts.
+1. **Stay Logged In:** Always stay signed into **X** and **LinkedIn** in the same browser profile before starting. Logged-out tabs frequently hit login walls and time out.
+2. **Always Interleave Mixed Lists:** In Metrics Scraper, tap **Interleave** before starting mixed X + LinkedIn queues to spread requests across both platforms.
+3. **Use Repoll Instead of Restarting:** If 2 out of 30 posts or profiles fail due to a network blip, never restart the whole batch—click the yellow **Repoll Missing** banner.
+4. **Recommended Tuning Matrix:**
+
+| Environment | Metrics Scraper Settings | Repost Checker Settings |
+| :--- | :--- | :--- |
+| **Desktop PC (Fast Wi-Fi)** | `3–5` tabs · `1–2s` delay · Block Media `ON/OFF` · Slow Net `OFF` | `3s` delay · `60` max tweets · Block Media `ON` · Slow Net `OFF` |
+| **Mobile / Android (Normal 4G/5G)** | `2–3` tabs · `1–3s` delay · Block Media `OFF` (or `ON` to save data) · Slow Net `OFF` | `3–4s` delay · `60` max tweets · Block Media `ON` · Slow Net `OFF` |
+| **Weak Signal / Patchy Data** | `2` tabs · `2–4s` delay · Block Media `ON` · **Slow Net `ON`** | `4–5s` delay · `60` max tweets · Block Media `ON` · **Slow Net `ON`** |
+
+5. **Respect Platform Rate Limits:** Avoid running hundreds of links back-to-back with `0s` delay and `15` tabs; both X and LinkedIn monitor rapid automated browsing on authenticated accounts.
 
 ---
 
 ## Privacy, Permissions & Disclaimer
 
-* **100% Local:** XL Scraper has **no backend server, no analytics, no telemetry, and no external network calls**. All URLs, settings, and scraped results stay strictly in your browser's `chrome.storage.local`.
-* **Why Each Permission Is Requested:**
-  * `tabs`: Open and close background tabs for scraping and focus the Dashboard tab.
-  * `storage` / `unlimitedStorage`: Save your URL queue, results, and column preferences locally.
-  * `clipboardRead`: Power the one-tap paste inside the default Chip View.
-  * `declarativeNetRequestWithHostAccess`: Optionally block images/media/fonts on scraping tabs only.
-  * `host_permissions`: Restricted strictly to `x.com`, `twitter.com`, `t.co`, `linkedin.com`, and `lnkd.in`.
-* **Disclaimer:** This tool is intended for personal productivity, analytics, and research. Use responsibly and respect the Terms of Service and rate limits of X and LinkedIn.
+- **100% Local:** XL Scraper Suite has **no backend server, no analytics, no telemetry, and no external network calls**. All URLs, partner handles, settings, and results stay strictly inside your browser's `chrome.storage.local`.
+- **Why Each Permission Is Requested:**
+  - `tabs`: Open and close scraping/repost-checking tabs and focus the Dashboard tab.
+  - `scripting`: Inject the adaptive in-tab repost scanner into `x.com/<handle>/reposts` tabs.
+  - `storage` / `unlimitedStorage`: Persist queues, results, column selections, settings, and crash-proof repost check reports locally.
+  - `clipboardRead`: Power one-tap clipboard pasting inside Chip Boxes.
+  - `declarativeNetRequestWithHostAccess`: Register temporary per-tab rules to block `image`, `media`, and `font` when **Block Media** is enabled.
+  - `host_permissions`: Restricted strictly to `x.com`, `twitter.com`, `t.co`, `linkedin.com`, and `lnkd.in`.
+- **Disclaimer:** This tool is built for personal productivity, campaign reporting, and analytics. Use responsibly and respect the Terms of Service and rate limits of X and LinkedIn.
 
 ---
 
 ## Project Structure
 
 ```text
-xl-scraper/
+xl-scraper-v3.1/
 ├── manifest.json       # MV3 configuration, permissions, and host scopes
-├── background.js       # Service worker: concurrent worker pool, repoll engine, DNR rules
-├── content.js          # DOM extractors for X and LinkedIn
-├── dashboard.html      # Full-tab UI & Pre-Export Studio layout
-├── dashboard.css       # Dark theme, chip view styles, and dynamic status borders
-├── dashboard.js        # Queue cleaning, interleaving, column pickers, CSV/TXT exporters
+├── background.js       # Service worker: concurrent worker pool, repoll engine, lean IPC, per-tab DNR rules
+├── content.js          # Stateless DOM extractors for X and LinkedIn
+├── dashboard.html      # Unified 2-mode full-tab UI (Metrics Scraper + Repost Checker)
+├── dashboard.css       # Dark glassmorphic theme, 3-step tabs, chip styles, dynamic status frame
+├── dashboard.js        # Queue/profile parsers, export studio, adaptive repost scanner, storage persistence
 └── icons/              # Extension icons (16px, 48px, 128px)
 ```
