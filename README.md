@@ -18,13 +18,33 @@ Built in pure vanilla HTML, CSS, and JavaScript (~122 KB uncompressed across 9 f
 ## Screenshots
 
 ### Desktop View
-![XL Scraper Suite Desktop Dashboard](assets/pc.png)
 
-### Mobile View
+#### Metrics Scraper (1. Queue · 2. Export · 3. Results)
+| 1. Queue | 2. Export | 3. Results |
+| :---: | :---: | :---: |
+| ![PC Metrics - Queue](xl-scraper-suite-v3.1/assets/pcm1.png) | ![PC Metrics - Export](xl-scraper-suite-v3.1/assets/pcm2.png) | ![PC Metrics - Results](xl-scraper-suite-v3.1/assets/pcm3.png) |
+
+#### Repost Checker (1. Setup · 2. Report · 3. Activity Log)
+| 1. Setup | 2. Report | 3. Activity Log |
+| :---: | :---: | :---: |
+| ![PC Repost Checker - Setup](xl-scraper-suite-v3.1/assets/pcr1.png) | ![PC Repost Checker - Report](xl-scraper-suite-v3.1/assets/pcr2.png) | ![PC Repost Checker - Activity Log](xl-scraper-suite-v3.1/assets/pcr3.png) |
+
+---
+
+### Mobile View (Titanium Browser)
+
+#### Metrics Scraper (1. Queue · 2. Export · 3. Results)
 <p align="left">
-  <img src="assets/phone1.jpg" alt="XL Scraper Suite Mobile View 1" width="250" />
-  <img src="assets/phone2.jpg" alt="XL Scraper Suite Mobile View 2" width="250" />
-  <img src="assets/phone3.jpg" alt="XL Scraper Suite Mobile View 3" width="250" />
+  <img src="xl-scraper-suite-v3.1/assets/mm1.jpg" alt="Mobile Metrics - Queue" width="240" />
+  <img src="xl-scraper-suite-v3.1/assets/mm2.jpg" alt="Mobile Metrics - Export" width="240" />
+  <img src="xl-scraper-suite-v3.1/assets/mm3.jpg" alt="Mobile Metrics - Results" width="240" />
+</p>
+
+#### Repost Checker (1. Setup · 2. Report · 3. Activity Log)
+<p align="left">
+  <img src="xl-scraper-suite-v3.1/assets/mr1.jpg" alt="Mobile Repost Checker - Setup" width="240" />
+  <img src="xl-scraper-suite-v3.1/assets/mr2.jpg" alt="Mobile Repost Checker - Report" width="240" />
+  <img src="xl-scraper-suite-v3.1/assets/mr3.jpg" alt="Mobile Repost Checker - Activity Log" width="240" />
 </p>
 
 ---
