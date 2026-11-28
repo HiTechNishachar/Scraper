@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XL Scraper Suite</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="status-idle">
+  <div class="app-shell">
+
+    <!-- Sticky Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <line x1="5" y1="5" x2="19" y2="19" stroke="#38bdf8"/>
+            <line x1="19" y1="5" x2="5" y2="19" stroke="#818cf8"/>
+          </svg>
+        </div>
+        <span>XL Suite</span>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switcher" role="tablist">
+        <button id="modeScraperBtn" class="mode-btn active" data-mode="scraper" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Metrics Scraper</span>
+        </button>
+        <button id="modeCheckerBtn" class="mode-btn" data-mode="checker" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          <span>Repost Checker</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="settingsToggleBtn" class="icon-btn" type="button" title="Engine Settings">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span id="settingsSummary">3 tabs · 1–2s</span>
+        </button>
+        <button id="resetAllBtn" class="icon-btn danger" type="button" title="Reset active tool for a fresh batch">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span id="resetAllLabel">Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings Drawer: Scraper -->
+    <section id="scraperSettingsDrawer" class="settings-drawer hidden">
+      <div class="setting-field">
+        <label for="concurrency">Concurrent Tabs (1–15)</label>
+        <input id="concurrency" type="number" min="1" max="15" value="3">
+      </div>
+      <div class="setting-field">
+        <label for="minDelay">Min Delay (seconds)</label>
+        <input id="minDelay" type="number" min="0" max="60" value="1">
+      </div>
+      <div class="setting-field">
+        <label for="maxDelay">Max Delay (seconds)</label>
+        <input id="maxDelay" type="number" min="0" max="60" value="2">
+      </div>
+      <div class="setting-field">
+        <label>Network Optimization</label>
+        <label class="switch-row">
+          <span>Block Media</span>
+          <span class="toggle">
+            <input id="blockMedia" type="checkbox">
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+      </div>
+      <div class="setting-field">
+        <label>Weak Signal / Slow Data</label>
+        <label class="switch-row">
+          <span>Slow Network Mode</span>
+          <span class="toggle">
+            <input id="slowNet" type="checkbox">
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Collapsible Settings Drawer: Repost Checker -->
+    <section id="checkerSettingsDrawer" class="settings-drawer hidden">
+      <div class="setting-field">
+        <label for="rcDelaySec">Delay Between Profiles (s)</label>
+        <input id="rcDelaySec" type="number" min="1" max="30" value="3">
+      </div>
+      <div class="setting-field">
+        <label for="rcMaxTweets">Max Tweets / Profile</label>
+        <input id="rcMaxTweets" type="number" min="15" max="200" value="60">
+      </div>
+      <div class="setting-field">
+        <label for="rcFallbackHours">Thread Fallback Window (hrs)</label>
+        <input id="rcFallbackHours" type="number" min="1" max="72" value="18">
+      </div>
+      <div class="setting-field">
+        <label>Save Data & RAM</label>
+        <label class="switch-row">
+          <span>Block Media</span>
+          <span class="toggle">
+            <input id="rcBlockMedia" type="checkbox" checked>
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+      </div>
+      <div class="setting-field">
+        <label>Weak Signal / Slow Data</label>
+        <label class="switch-row">
+          <span>Slow Network Mode</span>
+          <span class="toggle">
+            <input id="rcSlowNet" type="checkbox">
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WORKSPACE A: METRICS SCRAPER                                        -->
+    <!-- =================================================================== -->
+    <div id="workspace-scraper" class="panel">
+
+      <!-- Persistent Live Scraping Banner -->
+      <section id="liveBanner" class="live-banner hidden">
+        <div class="live-banner-top">
+          <div class="live-status-text">
+            <span class="pulse-dot"></span>
+            <span id="liveStatusLabel">Scraping in progress…</span>
+            <span id="liveQueueLabel" style="font-family:var(--font-mono); color:var(--text-muted);">0 / 0</span>
+          </div>
+          <div class="btn-group">
+            <button id="bannerPauseBtn" class="btn btn-sm" type="button">Pause</button>
+            <button id="bannerStopBtn" class="btn btn-sm btn-danger" type="button">Stop</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </section>
+
+      <!-- Repoll Missing Banner -->
+      <section id="repollBanner" class="repoll-banner hidden">
+        <span id="repollBannerText">Some posts had missing data or timed out.</span>
+        <button id="repollBtn" class="btn btn-sm btn-warn" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="repollBtnLabel">Repoll Missing (0)</span>
+        </button>
+      </section>
+
+      <!-- 3-Step Workspace Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab sc-tab active" data-tab="queue" type="button">
+          <span>1. Queue</span>
+          <span id="tabQueueBadge" class="tab-badge">0</span>
+        </button>
+        <button class="nav-tab sc-tab" data-tab="export" type="button">
+          <span>2. Export</span>
+          <span id="tabExportBadge" class="tab-badge">0</span>
+        </button>
+        <button class="nav-tab sc-tab" data-tab="results" type="button">
+          <span>3. Results</span>
+          <span id="tabResultsBadge" class="tab-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: QUEUE -->
+      <section id="tab-queue" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Target Links</div>
+              <div id="urlSummary" class="card-sub">0 valid links ready</div>
+            </div>
+            <div class="segmented">
+              <button id="chipViewBtn" class="active" type="button">Chips</button>
+              <button id="manualViewBtn" type="button">Manual</button>
+            </div>
+          </div>
+
+          <div id="chipBox" class="chip-box" title="Tap anywhere to paste links from clipboard">
+            <div class="chip-empty">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <strong>Tap here to paste links from clipboard</strong>
+              <span>Mix X (Twitter) and LinkedIn post URLs together — auto-cleaned & deduplicated</span>
+            </div>
+          </div>
+
+          <textarea id="urlsInput" class="url-input hidden" placeholder="Paste X and LinkedIn post URLs here, one per line..."></textarea>
+
+          <div class="action-bar">
+            <div class="btn-group">
+              <button id="startBtn" class="btn btn-primary" type="button">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span id="startBtnLabel">Start Scraping</span>
+              </button>
+              <button id="interleaveBtn" class="btn" type="button">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                <span>Interleave</span>
+              </button>
+              <button id="cleanBtn" class="btn" type="button">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                <span>Clean</span>
+              </button>
+            </div>
+            <button id="clearResultsBtn" class="btn btn-danger" type="button">Clear Results</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">Queue</span><span id="queueStat" class="stat-val">0/0</span></div>
+          <div class="stat-card"><span class="stat-label">X Scraped</span><span id="xCountStat" class="stat-val x">0</span></div>
+          <div class="stat-card"><span class="stat-label">LinkedIn</span><span id="liCountStat" class="stat-val li">0</span></div>
+          <div class="stat-card"><span class="stat-label">Missing / Err</span><span id="errCountStat" class="stat-val err">0</span></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: EXPORT STUDIO -->
+      <section id="tab-export" class="panel hidden">
+        <div class="export-hero">
+          <div>
+            <div class="card-title">Dual Export Studio</div>
+            <div class="card-sub">Pick columns for each platform, copy space-delimited text, or download both files at once.</div>
+          </div>
+          <div class="btn-group">
+            <select id="dualFormat" class="select-input">
+              <option value="csv">CSV (.csv)</option>
+              <option value="txt">Space-Delimited (.txt)</option>
+            </select>
+            <button id="downloadBothBtn" class="btn btn-success" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Both</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="export-card x-card">
+            <div class="card-header">
+              <div class="card-title" style="color:var(--x-color);"><span>X (Twitter)</span><span id="xRowCount" class="tab-badge">0</span></div>
+              <div class="btn-group">
+                <button id="copyXBtn" class="btn btn-sm btn-primary" type="button">Copy</button>
+                <button id="dlXCsvBtn" class="btn btn-sm" type="button">CSV</button>
+                <button id="dlXTxtBtn" class="btn btn-sm" type="button">TXT</button>
+              </div>
+            </div>
+            <div id="xColPicker" class="col-pills"></div>
+            <div class="print-controls">
+              <label><span class="toggle"><input id="xHeader" type="checkbox" checked><span class="toggle-track"></span></span><span>Header</span></label>
+              <label><span class="toggle"><input id="xUnderscore" type="checkbox" checked><span class="toggle-track"></span></span><span>Spaces → "_"</span></label>
+            </div>
+            <textarea id="xPrintBox" class="print-box" readonly placeholder="X space-delimited output will appear here..."></textarea>
+          </div>
+
+          <div class="export-card li-card">
+            <div class="card-header">
+              <div class="card-title" style="color:var(--li-color);"><span>LinkedIn</span><span id="liRowCount" class="tab-badge">0</span></div>
+              <div class="btn-group">
+                <button id="copyLiBtn" class="btn btn-sm btn-primary" type="button">Copy</button>
+                <button id="dlLiCsvBtn" class="btn btn-sm" type="button">CSV</button>
+                <button id="dlLiTxtBtn" class="btn btn-sm" type="button">TXT</button>
+              </div>
+            </div>
+            <div id="liColPicker" class="col-pills"></div>
+            <div class="print-controls">
+              <label><span class="toggle"><input id="liHeader" type="checkbox" checked><span class="toggle-track"></span></span><span>Header</span></label>
+              <label><span class="toggle"><input id="liUnderscore" type="checkbox" checked><span class="toggle-track"></span></span><span>Spaces → "_"</span></label>
+            </div>
+            <textarea id="liPrintBox" class="print-box" readonly placeholder="LinkedIn space-delimited output will appear here..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE RESULTS -->
+      <section id="tab-results" class="panel hidden">
+        <div class="card">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="searchInput" class="search-input" type="text" placeholder="Search name, handle, URL, or error...">
+            </div>
+            <select id="filterPlatform" class="select-input">
+              <option value="all">All Platforms</option>
+              <option value="X">X Only</option>
+              <option value="LinkedIn">LinkedIn Only</option>
+              <option value="missing">Missing / Errors Only</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th><th>Name</th><th>Handle</th>
+                  <th class="num">Likes</th><th class="num">Comments</th><th class="num">Reposts</th><th class="num">Views</th>
+                  <th>Link</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:28px;">No results scraped yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- WORKSPACE B: X REPOST CHECKER                                       -->
+    <!-- =================================================================== -->
+    <div id="workspace-checker" class="panel hidden">
+
+      <!-- Repost Checker Live Progress Banner -->
+      <section id="rcLiveBanner" class="live-banner hidden">
+        <div class="live-banner-top">
+          <div class="live-status-text">
+            <span class="pulse-dot"></span>
+            <span id="rcLiveLabel">Checking reposts…</span>
+            <span id="rcLiveCount" style="font-family:var(--font-mono); color:var(--text-muted);">0 / 0</span>
+          </div>
+          <button id="rcStopBtn" class="btn btn-sm btn-danger" type="button">Stop</button>
+        </div>
+        <div class="progress-track"><div id="rcProgressFill" class="progress-fill"></div></div>
+      </section>
+
+      <!-- Repost Checker Repoll Banner -->
+      <section id="rcRepollBanner" class="repoll-banner hidden">
+        <span id="rcRepollText">Some profiles had missing reposts or timed out.</span>
+        <button id="rcRepollBtn" class="btn btn-sm btn-warn" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="rcRepollBtnLabel">Repoll Missing (0)</span>
+        </button>
+      </section>
+
+      <!-- Repost Checker 3-Step Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab rc-tab active" data-rctab="setup" type="button">
+          <span>1. Setup</span>
+          <span id="rcTabSetupBadge" class="tab-badge">0</span>
+        </button>
+        <button class="nav-tab rc-tab" data-rctab="report" type="button">
+          <span>2. Report</span>
+          <span id="rcTabReportBadge" class="tab-badge">0</span>
+        </button>
+        <button class="nav-tab rc-tab" data-rctab="log" type="button">
+          <span>3. Activity Log</span>
+        </button>
+      </nav>
+
+      <!-- RC TAB 1: SETUP -->
+      <section id="rctab-setup" class="panel">
+        <div class="action-bar">
+          <div class="legend-strip">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--primary)"></span>Scanning</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--ok)"></span>All Reposted</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--warn)"></span>Thread Fallback</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--err)"></span>Missing / Failed</span>
+          </div>
+          <div class="segmented">
+            <button id="rcChipViewBtn" class="active" type="button">Chips</button>
+            <button id="rcManualViewBtn" type="button">Manual</button>
+          </div>
+        </div>
+
+        <div class="checker-grid">
+          <!-- Post Links Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Target Post Links</div>
+                <div id="rcPostCount" class="card-sub">0 posts</div>
+              </div>
+            </div>
+            <div id="rcPostsChips" class="chip-box" title="Tap to paste X post URLs from clipboard"></div>
+            <textarea id="rcPostsInput" class="url-input hidden" placeholder="Paste X post URLs (1 per line)&#10;https://x.com/user/status/123456789..."></textarea>
+          </div>
+
+          <!-- Partner Profiles Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Partner Profiles</div>
+                <div id="rcProfileCount" class="card-sub">0 profiles</div>
+              </div>
+            </div>
+            <div id="rcProfilesChips" class="chip-box" title="Tap to paste handles, URLs, or Sheet columns from clipboard"></div>
+            <textarea id="rcProfilesInput" class="url-input hidden" placeholder="Paste handles, @handles, profile URLs, or Sheet columns..."></textarea>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="rcStartBtn" class="btn btn-primary" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Start Repost Check</span>
+          </button>
+          <div class="btn-group">
+            <button id="rcQuickCopyBtn" class="btn btn-success" type="button">Copy Report</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">Profiles</span><span id="rcStatTotal" class="stat-val">0</span></div>
+          <div class="stat-card"><span class="stat-label">All Reposted</span><span id="rcStatOk" class="stat-val" style="color:var(--ok);">0</span></div>
+          <div class="stat-card"><span class="stat-label">Fallback</span><span id="rcStatWarn" class="stat-val" style="color:var(--warn);">0</span></div>
+          <div class="stat-card"><span class="stat-label">Missing / Err</span><span id="rcStatErr" class="stat-val err">0</span></div>
+        </div>
+      </section>
+
+      <!-- RC TAB 2: REPORT -->
+      <section id="rctab-report" class="panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cross-Check Report</div>
+            <div class="btn-group">
+              <div class="segmented">
+                <button id="rcModeDetailed" class="active" type="button">Detailed (#pos)</button>
+                <button id="rcModeClean" type="button">Clean (Missing Only)</button>
+              </div>
+              <button id="rcCopyReportBtn" class="btn btn-sm btn-primary" type="button">Copy</button>
+              <button id="rcDlReportBtn" class="btn btn-sm" type="button">Download TXT</button>
+            </div>
+          </div>
+          <textarea id="rcReportBox" class="rc-report-box" readonly placeholder="Cross-check report will appear here as profiles are scanned..."></textarea>
+        </div>
+      </section>
+
+      <!-- RC TAB 3: ACTIVITY LOG -->
+      <section id="rctab-log" class="panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Activity Log</div>
+            <button id="rcClearLogBtn" class="btn btn-sm" type="button">Clear Log</button>
+          </div>
+          <div id="rcLogBox" class="rc-log-box">Ready.</div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
