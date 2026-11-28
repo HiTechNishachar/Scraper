@@ -20,7 +20,7 @@ Built in pure vanilla HTML, CSS, and JavaScript (~122 KB uncompressed across 9 f
 ### Desktop View
 ![XL Scraper Suite Desktop Dashboard](assets/pc.png)
 
-### Mobile View (Titanium Browser)
+### Mobile View
 <p align="left">
   <img src="assets/phone1.jpg" alt="XL Scraper Suite Mobile View 1" width="250" />
   <img src="assets/phone2.jpg" alt="XL Scraper Suite Mobile View 2" width="250" />
